@@ -39,16 +39,7 @@ const projects = [
     tags: 'NEXT.JS · SANITY · VERCEL',
     image: '/projects/blogcms.jpg',
     summary: 'Multi-author blog with a visual editor and scheduled publishing.',
-  },
-  {
-    slug: 'chatroom',
-    title: 'ChatRoom',
-    client: 'Real-time',
-    year: '2024',
-    tags: 'VUE · FIREBASE · TAILWIND',
-    image: '/projects/chatroom.jpg',
-    summary: 'Real-time chat app with rooms, typing indicators and Google login.',
-  },
+  }
 ];
 
 export default function Projects() {
