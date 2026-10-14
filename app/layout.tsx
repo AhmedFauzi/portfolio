@@ -26,6 +26,21 @@ export const metadata: Metadata = {
     url: 'https://ahmedb.dev',
     siteName: 'Ahmed Bahobeshi Portfolio',
     type: 'website',
+    images: [
+      {
+        url: '/assets/aesth2.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Ahmed Bahobeshi Portfolio',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Ahmed Bahobeshi | Fullstack Web Developer Portfolio',
+    description:
+      'Stockholm-based fullstack developer specializing in Next.js, React, and modern web technologies.',
+    images: ['/assets/aesth2.jpg'],
   },
   icons: {
     icon: [

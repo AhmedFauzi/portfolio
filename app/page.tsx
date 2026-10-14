@@ -84,36 +84,39 @@ export default function Home() {
 
   const projects = [
     {
-      title: 'TastyBites',
-      subtitle: 'Recipe Platform',
-      badge: 'Coming Soon',
-      gradient: 'from-white via-green-300 to-green-800',
-      tags: ['Next', 'Tailwind', 'Framer Motion', 'Node', 'MongoDB'],
-      href: '#',
+      title: 'Chas Marketplace',
+      subtitle: 'Online store with cart, checkout and admin dashboard.',
+      badge: 'Live',
+      image: '/projects/chas-marketplace.jpg',
+      stack: ['Next.js', 'Medusa js', 'PostgreSQL', 'Stripe', 'Tailwind'],
     },
     {
-      title: 'Portfolio',
-      subtitle: 'Personal Website',
+      title: 'TaskBoard',
+      subtitle: 'Kanban board with drag and drop, teams and live updates.',
       badge: 'Live',
-      gradient: 'from-[#F5F5F5] via-gray-400 to-[#343434]',
-      tags: ['Next', 'Tailwind', 'Framer Motion', 'Figma'],
-      href: '/#home',
+      image: '/projects/taskboard.jpg',
+      stack: ['React', 'Node js', 'MongoDB', 'Docker'],
     },
     {
-      title: 'Notex',
-      subtitle: 'Note Taker',
+      title: 'StockSense',
+      subtitle: 'Warehouse inventory tracker with stock alerts and barcode scanning.',
       badge: 'Live',
-      gradient: 'from-white via-blue-300 to-blue-900',
-      tags: ['Next', 'Tailwind', 'TypeScript', 'TipTap'],
-      href: 'https://notex-flax.vercel.app/',
+      image: '/projects/stocksense.jpg',
+      stack: ['Next.js', 'Supabase', 'PostgreSQL', 'Tailwind'],
     },
     {
-      title: 'Todoz',
-      subtitle: 'Todo App',
+      title: 'BlogCMS',
+      subtitle: 'Multi-author blog with a visual editor and scheduled publishing.',
       badge: 'Live',
-      gradient: 'from-gray-700 via-[#343434] to-red-500',
-      tags: ['Next', 'Tailwind', 'Framer Motion'],
-      href: 'https://todo-indol-mu.vercel.app/',
+      image: '/projects/blogcms.jpg',
+      stack: ['Next.js', 'Sanity', 'Vercel'],
+    },
+    {
+      title: 'ChatRoom',
+      subtitle: 'Real-time chat app with rooms, typing indicators and Google login.',
+      badge: 'Live',
+      image: '/projects/chatroom.jpg',
+      stack: ['Vue js', 'Firebase', 'Tailwind'],
     },
   ];
 
@@ -411,61 +414,72 @@ export default function Home() {
             </p>
           </div>
 
-          {/* 2x2 Project Cards Grid */}
+          {/* Project Cards Grid */}
           <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:gap-10">
             {projects.map((project) => (
-              <a key={project.title} href={project.href} className="group block">
-                {/* Project Square Card */}
-                <div
-                  className={`relative aspect-square overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-br ${project.gradient} p-4 sm:p-6 md:p-8 flex flex-col justify-between shadow-lg hover:shadow-2xl transition-all duration-300`}
-                >
-                  {/* Top Badge */}
-                  <div className="flex justify-end">
-                    <span className="rounded-full bg-white/20 backdrop-blur-sm px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium text-white border border-white/30">
-                      {project.badge}
-                    </span>
-                  </div>
+              <div key={project.title} className="group block">
+                {/* Project Square Card with Unsplash Image */}
+                <div className="relative aspect-square overflow-hidden rounded-xl sm:rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 bg-[#252525]">
+                  {/* Background Image */}
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
 
-                  {/* Centered Title & Subtitle */}
-                  <div className="flex flex-col justify-center items-center text-center space-y-1 sm:space-y-2 flex-1">
-                    <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight px-2">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm sm:text-base md:text-lg text-white/90 px-2">
-                      {project.subtitle}
-                    </p>
-                  </div>
+                  {/* Dark gradient overlay for typography readability */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/20 group-hover:via-black/35 transition-colors duration-300" />
 
-                  {/* Decorative Radial Elements */}
-                  <div className="absolute top-0 right-0 w-24 h-24 sm:w-32 sm:h-32 bg-white/10 rounded-full -translate-y-12 translate-x-12 sm:-translate-y-16 sm:translate-x-16 pointer-events-none"></div>
-                  <div className="absolute bottom-0 left-0 w-16 h-16 sm:w-24 sm:h-24 bg-white/10 rounded-full translate-y-8 -translate-x-8 sm:translate-y-12 sm:-translate-x-12 pointer-events-none"></div>
+                  {/* Card Content */}
+                  <div className="relative z-10 h-full p-5 sm:p-7 md:p-8 flex flex-col justify-between">
+                    {/* Top Badge */}
+                    <div className="flex justify-end">
+                      <span className="rounded-full bg-black/40 backdrop-blur-md px-3 py-1 text-xs sm:text-sm font-medium text-white border border-white/20 shadow-sm">
+                        {project.badge}
+                      </span>
+                    </div>
 
-                  {/* Hover Arrow Icon */}
-                  <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0">
-                    <svg width="22" height="22" className="text-white" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M7 17L17 7M17 7H7M17 7V17"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    {/* Bottom Title & Subtitle */}
+                    <div className="space-y-2 pr-12">
+                      <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-tight">
+                        {project.title}
+                      </h3>
+                      <p className="text-sm sm:text-base text-white/80 line-clamp-2 leading-relaxed">
+                        {project.subtitle}
+                      </p>
+                    </div>
+
+                    {/* Hover Arrow Icon */}
+                    <div className="absolute bottom-5 right-5 sm:bottom-7 sm:right-7 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0">
+                      <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/30">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                          <path
+                            d="M7 17L17 7M17 7H7M17 7V17"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
                 {/* Tech Tags */}
                 <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-3 sm:mt-4">
-                  {project.tags.map((tag) => (
+                  {project.stack.map((tech) => (
                     <span
-                      key={tag}
-                      className="rounded-full bg-transparent px-2.5 sm:px-3 py-1 text-xs sm:text-sm text-[#F5F5F5]/50 border border-[#F5F5F5]/15 hover:text-[#F5F5F5]/80 hover:border-[#F5F5F5]/40 transition-colors duration-200 ease-out cursor-default select-none"
+                      key={tech}
+                      className="rounded-full bg-transparent px-2.5 sm:px-3 py-1 text-xs sm:text-sm text-[#F5F5F5]/60 border border-[#F5F5F5]/15 hover:text-white hover:border-[#F5F5F5]/40 transition-colors duration-200 cursor-default select-none font-mono"
                     >
-                      {tag}
+                      {tech}
                     </span>
                   ))}
                 </div>
-              </a>
+              </div>
             ))}
           </div>
         </div>

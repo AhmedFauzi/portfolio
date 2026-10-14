@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/about` },
     { url: `${base}/experience` },
     { url: `${base}/projects` },
-    ...['field-notes', 'good-measure', 'after-hours'].map((slug) => ({
+    ...['chas-marketplace', 'taskboard', 'stocksense', 'blogcms', 'chatroom'].map((slug) => ({
       url: `${base}/projects/${slug}`,
     })),
   ];
