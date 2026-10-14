@@ -110,14 +110,7 @@ export default function Home() {
       badge: 'Live',
       image: '/projects/blogcms.jpg',
       stack: ['Next.js', 'Sanity', 'Vercel'],
-    },
-    {
-      title: 'ChatRoom',
-      subtitle: 'Real-time chat app with rooms, typing indicators and Google login.',
-      badge: 'Live',
-      image: '/projects/chatroom.jpg',
-      stack: ['Vue js', 'Firebase', 'Tailwind'],
-    },
+    }
   ];
 
   return (
