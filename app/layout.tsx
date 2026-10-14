@@ -1,0 +1,52 @@
+import type { Metadata } from 'next';
+import { Roboto, Roboto_Mono } from 'next/font/google';
+import './globals.css';
+
+const roboto = Roboto({
+  weight: ['300', '400', '500', '700'],
+  subsets: ['latin'],
+  variable: '--font-roboto',
+});
+
+const robotoMono = Roboto_Mono({
+  weight: ['400', '500'],
+  subsets: ['latin'],
+  variable: '--font-roboto-mono',
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://ahmedb.dev'),
+  title: 'Ahmed Bahobeshi | Fullstack Web Developer Portfolio',
+  description:
+    'Stockholm-based fullstack developer specializing in Next.js, React, and modern web technologies. Building high-performance web applications with clean code.',
+  openGraph: {
+    title: 'Ahmed Bahobeshi | Fullstack Web Developer Portfolio',
+    description:
+      'Stockholm-based fullstack developer specializing in Next.js, React, and modern web technologies.',
+    url: 'https://ahmedb.dev',
+    siteName: 'Ahmed Bahobeshi Portfolio',
+    type: 'website',
+  },
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/icon.svg',
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" className={`${roboto.variable} ${robotoMono.variable} scroll-smooth`}>
+      <body className="font-sans antialiased bg-[#F5F5F5] text-[#343434] overflow-x-hidden">
+        {children}
+      </body>
+    </html>
+  );
+}
