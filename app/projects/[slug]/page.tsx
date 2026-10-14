@@ -38,16 +38,7 @@ const projects = [
     tags: 'Next.js · Sanity · Vercel',
     image: '/projects/blogcms.jpg',
     desc: 'Multi-author blog with a visual editor and scheduled publishing. Built for publishing teams needing fast content production.',
-  },
-  {
-    slug: 'chatroom',
-    title: 'ChatRoom',
-    client: 'Real-time',
-    year: '2024',
-    tags: 'Vue js · Firebase · Tailwind',
-    image: '/projects/chatroom.jpg',
-    desc: 'Real-time chat app with rooms, typing indicators and Google login. Instant messaging with stateful synchronization.',
-  },
+  }
 ];
 
 export function generateStaticParams() {
