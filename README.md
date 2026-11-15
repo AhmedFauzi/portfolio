@@ -1,16 +1,40 @@
-# Field Journal portfolio
+# Ahmed Bahobeshi — Portfolio
 
-A small editorial-style developer portfolio built with Next.js App Router, TypeScript and Tailwind CSS. Project, experience and skills content is hardcoded in the app for easy editing. No database, admin panel, or contact service is required.
+An editorial-style home for my work as a full-stack developer in Stockholm. The site brings together selected projects, a short introduction, my experience, and the tools I work with.
 
-## Run locally
+Built with **Next.js**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
 
-```sh
+## Take a look around
+
+- **Home** — introduction, selected projects, and technology stack
+- **About** — a short biography, languages, and skills
+- **Experience** — education and work history
+- **Projects** — project summaries and individual detail pages
+
+## Run it locally
+
+You’ll need Node.js and npm installed.
+
+```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Edit the project list in `app/page.tsx` and the matching detail content in `app/projects/[slug]/page.tsx`. Replace the example email/social links and add your resume at `public/resume.pdf`.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Deploy
+To create a production build locally:
 
-Import the repository in Vercel and deploy with the default Next.js settings. No environment variables are required.
+```bash
+npm run build
+npm start
+```
+
+## Make it yours
+
+- Update the home page content and featured projects in `app/page.tsx`.
+- Keep project summaries in `app/projects/page.tsx` and detail content in `app/projects/[slug]/page.tsx` in sync.
+- Edit the About and Experience pages in `app/about/page.tsx` and `app/experience/page.tsx`.
+- Replace images in `public/assets/` and `public/projects/` to use your own work.
+- Update contact and social links in `components/footer.tsx`.
+
+Project and portfolio content is stored in the app; no database or environment variables are needed.
