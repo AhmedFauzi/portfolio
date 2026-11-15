@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { Roboto, Roboto_Mono } from 'next/font/google';
+import { Nav } from '@/components/nav';
+import { Footer } from '@/components/footer';
 import './globals.css';
 
 const roboto = Roboto({
@@ -60,7 +62,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${roboto.variable} ${robotoMono.variable} scroll-smooth`}>
       <body className="font-sans antialiased bg-[#F5F5F5] text-[#343434] overflow-x-hidden">
+        <Nav />
         {children}
+        <Footer />
       </body>
     </html>
   );

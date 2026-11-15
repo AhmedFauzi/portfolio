@@ -3,9 +3,8 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Nav } from '@/components/nav';
-import { Footer } from '@/components/footer';
 import { Preloader } from '@/components/preloader';
+import Link from 'next/link';
 
 interface StackItem {
   name: string;
@@ -84,6 +83,7 @@ export default function Home() {
 
   const projects = [
     {
+      slug: 'chas-marketplace',
       title: 'Chas Marketplace',
       subtitle: 'Online store with cart, checkout and admin dashboard.',
       badge: 'Live',
@@ -91,6 +91,7 @@ export default function Home() {
       stack: ['Next.js', 'Medusa js', 'PostgreSQL', 'Stripe', 'Tailwind'],
     },
     {
+      slug: 'taskboard',
       title: 'TaskBoard',
       subtitle: 'Kanban board with drag and drop, teams and live updates.',
       badge: 'Live',
@@ -98,6 +99,7 @@ export default function Home() {
       stack: ['React', 'Node js', 'MongoDB', 'Docker'],
     },
     {
+      slug: 'stocksense',
       title: 'StockSense',
       subtitle: 'Warehouse inventory tracker with stock alerts and barcode scanning.',
       badge: 'Live',
@@ -105,6 +107,7 @@ export default function Home() {
       stack: ['Next.js', 'Supabase', 'PostgreSQL', 'Tailwind'],
     },
     {
+      slug: 'blogcms',
       title: 'BlogCMS',
       subtitle: 'Multi-author blog with a visual editor and scheduled publishing.',
       badge: 'Live',
@@ -119,8 +122,6 @@ export default function Home() {
       <Preloader />
 
       {/* 0. NAVIGATION */}
-      <Nav />
-
       {/* 1. HERO SECTION (#home) */}
       <section id="home" className="w-full min-h-screen flex flex-col bg-[#F5F5F5]">
         <div className="w-full flex-grow min-h-[78vh] flex items-center justify-center bg-[#F5F5F5]">
@@ -141,11 +142,9 @@ export default function Home() {
               </div>
 
               <div className="pt-4">
-                <a href="#footer">
-                  <button className="inline-flex items-center justify-center h-11 px-8 rounded-full bg-[#343434] text-white hover:bg-[#343434]/90 relative overflow-hidden group transition-all">
+                <a href="#footer" className="inline-flex items-center justify-center h-11 px-8 rounded-full bg-[#343434] text-white hover:bg-[#343434]/90 relative overflow-hidden group transition-all">
                     <span className="relative z-10 text-sm font-medium">Contact Me</span>
                     <span className="absolute inset-0 bg-white/10 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
-                  </button>
                 </a>
               </div>
             </motion.div>
@@ -209,7 +208,7 @@ export default function Home() {
           <div className="grid grid-cols-3 gap-3">
             <div className="relative h-20 rounded-lg overflow-hidden">
               <video autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover">
-                <source src="/assets/aesth3.mov" type="video/mp4" />
+                <source src="/assets/aesth3.mov" type="video/quicktime" />
               </video>
             </div>
             <div className="relative h-20 rounded-lg overflow-hidden">
@@ -261,7 +260,7 @@ export default function Home() {
           {/* Cell 3: Col 6-7, Row 1-3 (Video) */}
           <div className="relative min-h-[50px] col-span-2 row-span-3 col-start-6 row-start-1 rounded-lg sm:rounded-xl overflow-hidden">
             <video autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover">
-              <source src="/assets/aesth3.mov" type="video/mp4" />
+              <source src="/assets/aesth3.mov" type="video/quicktime" />
             </video>
           </div>
 
@@ -410,7 +409,7 @@ export default function Home() {
           {/* Project Cards Grid */}
           <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:gap-10">
             {projects.map((project) => (
-              <div key={project.title} className="group block">
+              <Link key={project.slug} href={`/projects/${project.slug}`} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                 {/* Project Square Card with Unsplash Image */}
                 <div className="relative aspect-square overflow-hidden rounded-xl sm:rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 bg-[#252525]">
                   {/* Background Image */}
@@ -472,14 +471,12 @@ export default function Home() {
                     </span>
                   ))}
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. FOOTER */}
-      <Footer />
     </div>
   );
 }
