@@ -22,12 +22,13 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-To create a production build locally:
+To create the static production site locally:
 
 ```bash
 npm run build
-npm start
 ```
+
+The exported site is written to `out/`. GitHub Actions publishes it to GitHub Pages whenever you push to `master`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The workflow detects the project Pages URL and configures the `/portfolio` asset path automatically.
 
 ## Make it yours
 

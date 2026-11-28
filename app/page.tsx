@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Preloader } from '@/components/preloader';
 import Link from 'next/link';
+import { publicPath } from '@/lib/public-path';
 
 interface StackItem {
   name: string;
@@ -168,7 +169,7 @@ export default function Home() {
         <div className="sm:hidden flex flex-col w-full max-w-sm mx-4 gap-3">
           <div className="relative h-48 rounded-lg overflow-hidden">
             <Image
-              src="/assets/aesth1.jpg"
+              src={publicPath('/assets/aesth1.jpg')}
               alt="Aesthetic 1"
               fill
               className="object-cover brightness-90"
@@ -178,7 +179,7 @@ export default function Home() {
           </div>
           <div className="relative h-32 rounded-lg overflow-hidden">
             <Image
-              src="/assets/aesth5.jpg"
+              src={publicPath('/assets/aesth5.jpg')}
               alt="Aesthetic 5"
               fill
               className="object-cover"
@@ -188,7 +189,7 @@ export default function Home() {
           <div className="grid grid-cols-2 gap-3">
             <div className="relative h-24 rounded-lg overflow-hidden">
               <Image
-                src="/assets/aesth2.jpg"
+                src={publicPath('/assets/aesth2.jpg')}
                 alt="Aesthetic 2"
                 fill
                 className="object-cover"
@@ -197,7 +198,7 @@ export default function Home() {
             </div>
             <div className="relative h-24 rounded-lg overflow-hidden">
               <Image
-                src="/assets/aesth4.jpg"
+                src={publicPath('/assets/aesth4.jpg')}
                 alt="Aesthetic 4"
                 fill
                 className="object-cover"
@@ -208,12 +209,12 @@ export default function Home() {
           <div className="grid grid-cols-3 gap-3">
             <div className="relative h-20 rounded-lg overflow-hidden">
               <video autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover">
-                <source src="/assets/aesth3.mov" type="video/quicktime" />
+                <source src={publicPath('/assets/aesth3.mov')} type="video/quicktime" />
               </video>
             </div>
             <div className="relative h-20 rounded-lg overflow-hidden">
               <Image
-                src="/assets/aesth6.jpg"
+                src={publicPath('/assets/aesth6.jpg')}
                 alt="Aesthetic 6"
                 fill
                 className="object-cover"
@@ -222,7 +223,7 @@ export default function Home() {
             </div>
             <div className="relative h-20 rounded-lg overflow-hidden">
               <Image
-                src="/assets/aesth7.jpg"
+                src={publicPath('/assets/aesth7.jpg')}
                 alt="Aesthetic 7"
                 fill
                 className="object-cover"
@@ -237,7 +238,7 @@ export default function Home() {
           {/* Cell 1: Col 1-3, Row 1-5 */}
           <div className="relative min-h-[50px] col-span-3 row-span-5 rounded-lg sm:rounded-xl overflow-hidden group">
             <Image
-              src="/assets/aesth1.jpg"
+              src={publicPath('/assets/aesth1.jpg')}
               alt="Aesthetic 1"
               fill
               className="object-cover brightness-90 group-hover:scale-105 transition-transform duration-500"
@@ -249,7 +250,7 @@ export default function Home() {
           {/* Cell 2: Col 4-5, Row 1-2 */}
           <div className="relative min-h-[50px] col-span-2 row-span-2 col-start-4 row-start-1 rounded-lg sm:rounded-xl overflow-hidden group">
             <Image
-              src="/assets/aesth2.jpg"
+              src={publicPath('/assets/aesth2.jpg')}
               alt="Aesthetic 2"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -260,14 +261,14 @@ export default function Home() {
           {/* Cell 3: Col 6-7, Row 1-3 (Video) */}
           <div className="relative min-h-[50px] col-span-2 row-span-3 col-start-6 row-start-1 rounded-lg sm:rounded-xl overflow-hidden">
             <video autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover">
-              <source src="/assets/aesth3.mov" type="video/quicktime" />
+              <source src={publicPath('/assets/aesth3.mov')} type="video/quicktime" />
             </video>
           </div>
 
           {/* Cell 4: Col 6-7, Row 4-5 */}
           <div className="relative min-h-[50px] col-span-2 row-span-2 col-start-6 row-start-4 rounded-lg sm:rounded-xl overflow-hidden group">
             <Image
-              src="/assets/aesth4.jpg"
+              src={publicPath('/assets/aesth4.jpg')}
               alt="Aesthetic 4"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -278,7 +279,7 @@ export default function Home() {
           {/* Cell 5: Col 4-5, Row 3-5 */}
           <div className="relative min-h-[50px] col-span-2 row-span-3 col-start-4 row-start-3 rounded-lg sm:rounded-xl overflow-hidden group">
             <Image
-              src="/assets/aesth5.jpg"
+              src={publicPath('/assets/aesth5.jpg')}
               alt="Aesthetic 5"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -289,7 +290,7 @@ export default function Home() {
           {/* Cell 6: Col 4-7, Row 6-7 */}
           <div className="relative min-h-[50px] col-span-4 row-span-2 col-start-4 row-start-6 rounded-lg sm:rounded-xl overflow-hidden group">
             <Image
-              src="/assets/aesth6.jpg"
+              src={publicPath('/assets/aesth6.jpg')}
               alt="Aesthetic 6"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -300,7 +301,7 @@ export default function Home() {
           {/* Cell 7: Col 1-3, Row 6-7 */}
           <div className="relative min-h-[50px] col-span-3 row-span-2 row-start-6 rounded-lg sm:rounded-xl overflow-hidden group">
             <Image
-              src="/assets/aesth7.jpg"
+              src={publicPath('/assets/aesth7.jpg')}
               alt="Aesthetic 7"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -414,7 +415,7 @@ export default function Home() {
                 <div className="relative aspect-square overflow-hidden rounded-xl sm:rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 bg-[#252525]">
                   {/* Background Image */}
                   <Image
-                    src={project.image}
+                    src={publicPath(project.image)}
                     alt={project.title}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"

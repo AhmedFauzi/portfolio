@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { publicPath } from '@/lib/public-path';
 
 const projects = [
   {
@@ -65,7 +66,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       </header>
 
       <figure className="relative aspect-video w-full rounded-2xl overflow-hidden shadow-2xl mb-12">
-        <Image src={p.image} alt={`${p.title} preview`} fill className="object-cover" priority />
+        <Image src={publicPath(p.image)} alt={`${p.title} preview`} fill className="object-cover" priority />
       </figure>
 
       <article className="space-y-6">

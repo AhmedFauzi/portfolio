@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Roboto, Roboto_Mono } from 'next/font/google';
 import { Nav } from '@/components/nav';
 import { Footer } from '@/components/footer';
+import { publicPath } from '@/lib/public-path';
 import './globals.css';
 
 const roboto = Roboto({
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/assets/aesth2.jpg',
+        url: publicPath('/assets/aesth2.jpg'),
         width: 1200,
         height: 630,
         alt: 'Ahmed Bahobeshi Portfolio',
@@ -42,15 +43,15 @@ export const metadata: Metadata = {
     title: 'Ahmed Bahobeshi | Fullstack Web Developer Portfolio',
     description:
       'Stockholm-based fullstack developer specializing in Next.js, React, and modern web technologies.',
-    images: ['/assets/aesth2.jpg'],
+    images: [publicPath('/assets/aesth2.jpg')],
   },
   icons: {
     icon: [
-      { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.ico', sizes: 'any' },
+      { url: publicPath('/icon.svg'), type: 'image/svg+xml' },
+      { url: publicPath('/favicon.ico'), sizes: 'any' },
     ],
-    shortcut: '/favicon.ico',
-    apple: '/icon.svg',
+    shortcut: publicPath('/favicon.ico'),
+    apple: publicPath('/icon.svg'),
   },
 };
 

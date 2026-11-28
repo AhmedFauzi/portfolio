@@ -14,3 +14,11 @@ Thumbs.db
 .idea/
 .vscode/
 *.tsbuildinfo
+
+# Local credentials and signing keys
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials.json
+secrets.json

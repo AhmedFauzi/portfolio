@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { publicPath } from '@/lib/public-path';
 
 export const metadata = { title: 'Projects' };
 
@@ -59,7 +60,7 @@ export default function Projects() {
           >
             <div className="relative aspect-video w-full overflow-hidden bg-gray-100">
               <Image
-                src={p.image}
+                src={publicPath(p.image)}
                 alt={p.title}
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
