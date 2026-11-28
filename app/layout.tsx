@@ -1,21 +1,8 @@
 import type { Metadata } from 'next';
-import { Roboto, Roboto_Mono } from 'next/font/google';
 import { Nav } from '@/components/nav';
 import { Footer } from '@/components/footer';
 import { publicPath } from '@/lib/public-path';
 import './globals.css';
-
-const roboto = Roboto({
-  weight: ['300', '400', '500', '700'],
-  subsets: ['latin'],
-  variable: '--font-roboto',
-});
-
-const robotoMono = Roboto_Mono({
-  weight: ['400', '500'],
-  subsets: ['latin'],
-  variable: '--font-roboto-mono',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ahmedb.dev'),
@@ -61,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${roboto.variable} ${robotoMono.variable} scroll-smooth`}>
+    <html lang="en" className="scroll-smooth">
       <body className="font-sans antialiased bg-[#F5F5F5] text-[#343434] overflow-x-hidden">
         <Nav />
         {children}
